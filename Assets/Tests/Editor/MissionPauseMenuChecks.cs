@@ -81,7 +81,7 @@ public static class MissionPauseMenuChecks
     static async Task FindPlayer()
     {
         await Until(() => Object.FindAnyObjectByType<MechPlayerInput>() is MechPlayerInput player && player.PauseMenu != null);
-        input = Object.FindAnyObjectByType<MechPlayerInput>(); input.AssumeCursorCaptured = true; menu = input.PauseMenu;
+        input = Object.FindAnyObjectByType<MechPlayerInput>(); input.AssumeCursorCaptured = true; menu = input.PauseMenu as MissionPauseMenu;
         input.GetComponent<MechCombat>().WeaponAttackStarted += _ => attacks++;
         input.AbilityRequested += (_, __) => abilities++;
         await Wait(.15f);
@@ -145,7 +145,7 @@ public static class MissionPauseMenuChecks
             Check(attacks == attacksBefore, "Clicking Resume does not fire the player's weapon");
             await Keys(Key.Escape);
             Debug.Log("PAUSE ESC SAMPLE: open=" + menu.IsOpen + "; scale=" + Time.timeScale + "; input=" + input.isActiveAndEnabled
-                + "; bound=" + (input.PauseMenu == menu) + "; outcome=" + MissionOutcomeController.Find(input.gameObject.scene)?.Outcome
+                + "; bound=" + ReferenceEquals(input.PauseMenu, menu) + "; outcome=" + MissionOutcomeController.Find(input.gameObject.scene)?.Outcome
                 + "; currentKeyboard=" + (Keyboard.current == keyboard));
             Check(menu.IsOpen, "Escape opens the menu again");
             await Keys(); await Keys(Key.Escape); Check(!menu.IsOpen && Time.timeScale == 1, "Escape also resumes gameplay"); await Keys();
@@ -156,7 +156,7 @@ public static class MissionPauseMenuChecks
             await Wait(.06f); Check(menu.TryPause(), "The menu can pause after an external pause ends");
             menu.gameObject.SetActive(false);
             Check(Time.timeScale == 1 && !AudioListener.pause && !MissionPauseMenu.IsPaused, "Disabling the menu cannot leave gameplay or audio paused");
-            menu.gameObject.SetActive(true); Check(input.PauseMenu == menu, "Re-enabling the menu restores its player binding");
+            menu.gameObject.SetActive(true); Check(ReferenceEquals(input.PauseMenu, menu), "Re-enabling the menu restores its player binding");
             await Wait(.06f); Check(menu.TryPause(), "Restart begins from an actually paused mission");
             var previous = input; Button("Restart Mission").onClick.Invoke();
             await Until(() => previous == null); await FindPlayer();

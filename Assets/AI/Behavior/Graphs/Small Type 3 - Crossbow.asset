@@ -253,7 +253,7 @@ MonoBehaviour:
         m_Variables:
         - rid: 6080984987749057322
     - rid: 6080984987749057310
-      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 6070240972297259686
@@ -268,7 +268,7 @@ MonoBehaviour:
         m_Variables:
         - rid: 6080984987749057323
     - rid: 6080984987749057312
-      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 9284216724698315530
@@ -320,7 +320,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 6080984987749057317
-      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 5310387985511203190
@@ -330,7 +330,7 @@ MonoBehaviour:
         m_Parent:
           rid: 6080984987749057306
     - rid: 6080984987749057318
-      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 2348025375702396154
@@ -348,7 +348,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 6080984987749057320
-      type: {class: RequestEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: RequestEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 186291247760400995
@@ -358,7 +358,7 @@ MonoBehaviour:
         m_Parent:
           rid: 6080984987749057308
     - rid: 6080984987749057321
-      type: {class: WaitEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WaitEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 11225752334782022883

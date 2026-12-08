@@ -1,0 +1,14 @@
+{
+    "name": "Lithomachia.Presentation",
+    "rootNamespace": "",
+    "references": ["Lithomachia.Core", "Lithomachia.Parts", "Lithomachia.Combat", "Lithomachia.Weapons", "Lithomachia.Player", "Lithomachia.Enemy", "Unity.Cinemachine", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

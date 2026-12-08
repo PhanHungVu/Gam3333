@@ -153,9 +153,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1819875888452240850}
   - component: {fileID: 5659567326347370869}
-  - component: {fileID: 8646832166843577138}
   - component: {fileID: 6998839300756641307}
   - component: {fileID: 3679800217984535550}
+  - component: {fileID: 6851474195017151842}
   m_Layer: 0
   m_Name: shoulder_Katyusha
   m_TagString: Untagged
@@ -198,43 +198,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: efd88cf2523786543a2888cf6f7b638c, type: 2}
   isStartingPart: 0
-  isEquipped: 0
---- !u!114 &8646832166843577138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3351602238837765207}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35b143fb025f459e8b07b4da923ee0b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxShoulderWeapon
-  weapon: 7
   keepAuthoredStats: 0
-  blockDuration: 0.5
-  blockAllDirections: 1
-  frontalHalfAngle: 90
-  ringRangeScale: 1
-  ringThicknessScale: 1
-  ringSweepSeconds: 0.8
-  ringHalfHeight: 1.5
-  mortarGravity: 25
-  mortarMinimumFlight: 0.55
-  tentacleWidth: 1.25
-  tentacleHeight: 3
-  tentacleSeconds: 0.25
-  salvoFanAngle: 8
-  salvoLaunchSpacing: 0.3
-  chainDistance: 8
-  maximumChainTargets: 6
-  lightningSeconds: 0.15
-  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
-  shieldVisual: {fileID: 0}
-  rockVisual: {fileID: 0}
-  tentacleVisual: {fileID: 0}
-  rope: {fileID: 0}
+  isEquipped: 0
 --- !u!54 &6998839300756641307
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -288,3 +253,17 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &6851474195017151842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3351602238837765207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da18aaa8079a94340a774bec479f494f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::SalvoPattern
+  salvoFanAngle: 8
+  salvoLaunchSpacing: 0.3

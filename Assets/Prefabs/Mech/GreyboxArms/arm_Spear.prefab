@@ -153,9 +153,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8533356485548802408}
   - component: {fileID: 1507177189562205158}
-  - component: {fileID: 4001225353491583003}
   - component: {fileID: 3819246949295306728}
   - component: {fileID: 8367319531713253784}
+  - component: {fileID: 7752128583147383790}
   m_Layer: 0
   m_Name: arm_Spear
   m_TagString: Untagged
@@ -198,29 +198,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: 5bc9c3a593ebfb745b80399ab1a23662, type: 2}
   isStartingPart: 0
+  keepAuthoredStats: 0
   isEquipped: 0
---- !u!114 &4001225353491583003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6330293156663514806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78bf9c4c4a7341428793b6a5b76e1c2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxArmWeapon
-  weapon: 8
-  pellets: 6
-  pelletSpreadAngle: 6
-  meleeWidth: 0.7
-  meleeHeight: 3
-  lifesteal: 0.1
-  punchSpacing: 0.2
-  pullSpeed: 24
-  pullStoppingDistance: 2
-  pullTimeout: 2
 --- !u!54 &3819246949295306728
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -274,3 +253,19 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &7752128583147383790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6330293156663514806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb4c4089cbf562499e17e72ae60c5fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::MeleeHitboxProfile
+  meleeWidth: 0.7
+  meleeHeight: 3
+  strikes: 1
+  strikeSpacing: 0.2

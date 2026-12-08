@@ -41,9 +41,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4500930361252251019}
   - component: {fileID: 8728107767307821175}
-  - component: {fileID: 6767699526779993783}
   - component: {fileID: 1884795085378735694}
   - component: {fileID: 7069522819522305598}
+  - component: {fileID: 6981404371345172144}
   m_Layer: 0
   m_Name: arm_Minigun
   m_TagString: Untagged
@@ -86,29 +86,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: 1520f26ab57235847985da697b221be4, type: 2}
   isStartingPart: 0
+  keepAuthoredStats: 0
   isEquipped: 0
---- !u!114 &6767699526779993783
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4479209683757996837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78bf9c4c4a7341428793b6a5b76e1c2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxArmWeapon
-  weapon: 5
-  pellets: 6
-  pelletSpreadAngle: 6
-  meleeWidth: 2
-  meleeHeight: 3
-  lifesteal: 0.1
-  punchSpacing: 0.2
-  pullSpeed: 24
-  pullStoppingDistance: 2
-  pullTimeout: 2
 --- !u!54 &1884795085378735694
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -162,6 +141,19 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &6981404371345172144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4479209683757996837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40bf1bc30da25e54da40afd66311ece0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::SpreadProfile
+  shotRadiusFraction: 0.5
 --- !u!1 &4489843353567858052
 GameObject:
   m_ObjectHideFlags: 0

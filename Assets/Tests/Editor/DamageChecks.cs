@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Shared damage & health rules (Scripts/Damage), checked on plain test objects with no weapons or parts.
+// Shared damage & health rules (Scripts/Combat), checked on plain test objects with no weapons or parts.
 public static class DamageChecks
 {
     public static void Run(Action<bool, string> check)

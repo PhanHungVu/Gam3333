@@ -9,7 +9,7 @@ using UnityEngine;
 // one weapon per side still reads correctly.
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(360)]
-public sealed class MechWeaponsHud : MonoBehaviour
+public sealed class MechWeaponsHud : EquipmentHud
 {
     [Header("Row prefab")]
     [SerializeField] WeaponsHudPod podPrefab;
@@ -20,9 +20,6 @@ public sealed class MechWeaponsHud : MonoBehaviour
     [SerializeField] RectTransform shoulderRightCell;
     [SerializeField] RectTransform armLeftCell;
     [SerializeField] RectTransform armRightCell;
-    [Header("Player binding")]
-    [Tooltip("Seconds between searches while no player is in the scene yet.")]
-    [SerializeField, Min(0.1f)] float playerSearchInterval = 0.5f;
 
     // One corner of the layout: its rows and which way they grow away from the screen edge.
     sealed class Cell
@@ -36,11 +33,8 @@ public sealed class MechWeaponsHud : MonoBehaviour
     readonly List<Part> shown = new List<Part>();
     Cell[] cells;
     RectTransform layout;
-    EquipManager equipment;
-    float nextPlayerSearch;
 
     public IReadOnlyList<WeaponsHudPod> Pods => pods;
-    public EquipManager Equipment => equipment;
 
     void Awake()
     {
@@ -52,48 +46,16 @@ public sealed class MechWeaponsHud : MonoBehaviour
         };
     }
 
-    void OnEnable()
-    {
-        // Rows are built from live equipment, so nothing is created while editing the prefab.
-        if (!Application.isPlaying) return;
-        BindPlayer(CombatHudBinding.FindEquipment());
-        Rebuild();
-    }
-
-    void OnDisable()
-    {
-        if (!Application.isPlaying) return;
-        Clear();
-        BindPlayer(null);
-    }
-
-    void LateUpdate()
-    {
-        // The scene player may be spawned after the HUD, so keep looking until it is found.
-        if (equipment != null || Time.unscaledTime < nextPlayerSearch) return;
-        nextPlayerSearch = Time.unscaledTime + playerSearchInterval;
-        BindPlayer(CombatHudBinding.FindEquipment());
-    }
-
-    void BindPlayer(EquipManager manager)
-    {
-        if (manager == equipment) return;
-        if (equipment != null) equipment.EquipmentChanged -= Rebuild;
-        equipment = manager;
-        if (equipment != null) equipment.EquipmentChanged += Rebuild;
-        Rebuild();
-    }
-
     // Rebuilds the rows from the equipped sockets: dynamic because the torso decides which
     // shoulder and arm sockets exist, and any of them may be empty.
-    void Rebuild()
+    protected override void Rebuild()
     {
         Clear();
-        if (equipment == null) return;
-        foreach (var socket in equipment.GetComponentsInChildren<Socket>(true))
+        if (Equipment == null) return;
+        foreach (var socket in Equipment.GetComponentsInChildren<Socket>(true))
         {
             if (socket == null) continue;
-            var weapon = equipment.GetEquipped(socket.socketType);
+            var weapon = Equipment.GetEquipped(socket.socketType);
             if (weapon == null || weapon.Stats == null || shown.Contains(weapon)) continue;
             var cell = CellFor(socket.socketType);
             if (cell == null || podPrefab == null) continue;
@@ -105,7 +67,7 @@ public sealed class MechWeaponsHud : MonoBehaviour
         Layout();
     }
 
-    void Clear()
+    protected override void Clear()
     {
         foreach (var pod in pods)
         {

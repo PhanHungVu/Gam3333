@@ -153,9 +153,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8536088070535631107}
   - component: {fileID: 4078276939238419809}
-  - component: {fileID: 467753547199230810}
   - component: {fileID: 630763615168318070}
   - component: {fileID: 7752470059925047226}
+  - component: {fileID: 7910441623856670564}
   m_Layer: 0
   m_Name: shoulder_Shield
   m_TagString: Untagged
@@ -198,41 +198,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: b1f2216f4697c654ea883ad3fd329c60, type: 2}
   isStartingPart: 0
-  isEquipped: 0
---- !u!114 &467753547199230810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8935013171346334324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35b143fb025f459e8b07b4da923ee0b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxShoulderWeapon
-  weapon: 3
   keepAuthoredStats: 0
-  blockDuration: 0.5
-  blockAllDirections: 1
-  frontalHalfAngle: 90
-  ringRangeScale: 1
-  ringThicknessScale: 1
-  ringSweepSeconds: 0.8
-  ringHalfHeight: 1.5
-  mortarGravity: 25
-  mortarMinimumFlight: 0.55
-  tentacleWidth: 1.25
-  tentacleHeight: 3
-  tentacleSeconds: 0.25
-  chainDistance: 8
-  maximumChainTargets: 6
-  lightningSeconds: 0.15
-  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
-  shieldVisual: {fileID: 7709844298134554296}
-  rockVisual: {fileID: 0}
-  tentacleVisual: {fileID: 0}
-  rope: {fileID: 0}
+  isEquipped: 0
 --- !u!54 &630763615168318070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -286,3 +253,20 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &7910441623856670564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8935013171346334324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 787d74f0adbb11845851de7418d6969c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::ShieldAction
+  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
+  blockDuration: 0.5
+  blockAllDirections: 1
+  frontalHalfAngle: 90
+  shieldVisual: {fileID: 7709844298134554296}

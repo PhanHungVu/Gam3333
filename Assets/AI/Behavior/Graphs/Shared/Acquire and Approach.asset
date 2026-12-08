@@ -116,7 +116,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 6080984987749056695
-      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 5310387985511203190
@@ -126,7 +126,7 @@ MonoBehaviour:
         m_Parent:
           rid: 6080984987749056693
     - rid: 6080984987749056696
-      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 2348025375702396154
@@ -177,7 +177,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Detect Player
     Story: Detect player
-    RuntimeTypeString: Lithomachia.EnemyBehavior.DetectEnemyPlayerAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.DetectEnemyPlayerAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 17242484629994548098
@@ -187,7 +187,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Approach Attack Range
     Story: Approach attack range
-    RuntimeTypeString: Lithomachia.EnemyBehavior.ApproachEnemyAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.ApproachEnemyAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 1532271284324926705
@@ -267,7 +267,7 @@ MonoBehaviour:
         - rid: 6080984987399618573
         - rid: 6080984987399618574
         NodeType:
-          m_SerializableType: Lithomachia.EnemyBehavior.ApproachEnemyAction, Assembly-CSharp,
+          m_SerializableType: Lithomachia.EnemyBehavior.ApproachEnemyAction, Lithomachia.Enemy,
             Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
           m_Value0: 1532271284324926705

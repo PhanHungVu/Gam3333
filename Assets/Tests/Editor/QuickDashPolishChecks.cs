@@ -45,7 +45,7 @@ public static class QuickDashPolishChecks
         if (!Application.isBatchMode || !Path.GetFullPath(Application.dataPath).StartsWith(Path.GetFullPath(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Disposable project only.");
         var protectedFiles = new[] { QuickDashPolishSetup.BoardPath, "Assets/PreMission/StoneBoard/Impact Dust.mat", "Assets/PreMission/StoneBoard/Dust Puff.asset",
-            "Assets/InputSystem_Actions.inputactions", "Assets/Scripts/Movement/MechEnergyController.cs", "Assets/Scripts/Movement/TankLocomotionModule.cs", "Assets/Scripts/Movement/HoverLocomotionModule.cs" };
+            "Assets/InputSystem_Actions.inputactions", "Assets/Scripts/Player/Movement/MechEnergyController.cs", "Assets/Scripts/Player/Movement/TankLocomotionModule.cs", "Assets/Scripts/Player/Movement/HoverLocomotionModule.cs" };
         var before = protectedFiles.Select(Hash).ToArray(); QuickDashPolishSetup.Apply();
         Check(protectedFiles.Select(Hash).SequenceEqual(before), "Setup preserves mission board VFX, controls, retired energy and existing leg modules");
         var dust = AssetDatabase.LoadAssetAtPath<GameObject>(QuickDashPolishSetup.DustPath).GetComponent<ParticleSystem>();

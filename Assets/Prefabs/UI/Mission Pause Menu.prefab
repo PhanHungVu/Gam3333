@@ -259,7 +259,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3893942282365878310}
-        m_TargetAssemblyTypeName: MissionPauseMenu, Assembly-CSharp
+        m_TargetAssemblyTypeName: MissionPauseMenu, Lithomachia.UI
         m_MethodName: Resume
         m_Mode: 0
         m_Arguments:
@@ -392,7 +392,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3893942282365878310}
-        m_TargetAssemblyTypeName: MissionPauseMenu, Assembly-CSharp
+        m_TargetAssemblyTypeName: MissionPauseMenu, Lithomachia.UI
         m_MethodName: ExitMission
         m_Mode: 0
         m_Arguments:
@@ -525,7 +525,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3893942282365878310}
-        m_TargetAssemblyTypeName: MissionPauseMenu, Assembly-CSharp
+        m_TargetAssemblyTypeName: MissionPauseMenu, Lithomachia.UI
         m_MethodName: RestartMission
         m_Mode: 0
         m_Arguments:

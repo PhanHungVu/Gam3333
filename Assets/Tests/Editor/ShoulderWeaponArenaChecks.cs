@@ -34,7 +34,7 @@ public static class ShoulderWeaponArenaChecks
             var cube = part.transform.Find("Cube").GetComponent<Renderer>().bounds;
             bool floor = Physics.RaycastAll(cube.center + Vector3.up * 3, Vector3.down, 30, ~0, QueryTriggerInteraction.Ignore)
                 .Any(h => h.collider.GetComponentInParent<Part>() == null && h.point.y <= cube.min.y + .2f);
-            Check(floor && part.GetComponent<Rigidbody>() != null && part.GetComponent<GreyboxShoulderWeapon>().keepAuthoredStats,
+            Check(floor && part.GetComponent<Rigidbody>() != null && part.keepAuthoredStats,
                 "Zoo " + part.data.partName + " has a floor, loose-body physics and exact test stats");
         }
         SessionState.SetInt(Pending + ".Initial", checks);
@@ -162,7 +162,7 @@ public static class ShoulderWeaponArenaChecks
             bench.SpawnShoulderTargets(targetCount==3?5:targetCount);
             for(int i=targetCount;i<bench.ShoulderTestTargets.Count;i++)bench.ShoulderTestTargets[i].gameObject.SetActive(false);
             yield return Frames(3);AimAt(targeting,bench.ShoulderTestTargets[0]);TestMech.Advance(player,20);
-            Check(combat.TryAttack(PartCategory.ShoulderR).Started&&tesla.GetComponent<GreyboxShoulderWeapon>().LastHitCount==targetCount
+            Check(combat.TryAttack(PartCategory.ShoulderR).Started&&tesla.GetComponent<ChainLightningAction>().LastHitCount==targetCount
                 &&bench.ShoulderTestTargets.Take(targetCount).All(h=>Mathf.Abs(h.CurrentHealth-9996)<.01f),
                 "One Tesla pulse deals four each to the "+targetCount+"-enemy comparison");
         }
@@ -189,8 +189,8 @@ public static class ShoulderWeaponArenaChecks
         if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
         foreach (var canvas in Object.FindObjectsByType<Canvas>()) canvas.gameObject.SetActive(false);
         // These are disposable presentation overrides, not changes to saved tuning.
-        bench.selected = 3; bench.EquipLeft(); var ring = bench.player.GetEquipped(PartCategory.ShoulderL).GetComponent<GreyboxShoulderWeapon>(); ring.ringSweepSeconds = 3;
-        bench.selected = 8; bench.EquipRight(); var coil = bench.player.GetEquipped(PartCategory.ShoulderR).GetComponent<GreyboxShoulderWeapon>(); coil.lightningSeconds = 3;
+        bench.selected = 3; bench.EquipLeft(); var ring = bench.player.GetEquipped(PartCategory.ShoulderL).GetComponent<RingSweepAction>(); ring.ringSweepSeconds = 3;
+        bench.selected = 8; bench.EquipRight(); var coil = bench.player.GetEquipped(PartCategory.ShoulderR).GetComponent<ChainLightningAction>(); coil.lightningSeconds = 3;
         TestMech.Advance(player,10); combat.TryAttack(PartCategory.ShoulderL); combat.TryAttack(PartCategory.ShoulderR);
         var camera = new GameObject("Shoulder greybox preview").AddComponent<Camera>(); camera.transform.position = player.transform.position + new Vector3(18,35,-42); camera.transform.LookAt(player.transform.position + Vector3.forward*5);
         camera.fieldOfView = 65; camera.backgroundColor = new Color(.04f,.055f,.07f); camera.clearFlags = CameraClearFlags.SolidColor;

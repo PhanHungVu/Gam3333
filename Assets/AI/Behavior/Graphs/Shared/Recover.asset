@@ -104,7 +104,7 @@ MonoBehaviour:
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
     - rid: 6080984987749056997
-      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 6070240972297259686
@@ -162,7 +162,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Recover Weapon Cooldown
     Story: Recover weapon cooldown
-    RuntimeTypeString: Lithomachia.EnemyBehavior.RecoverEnemyAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.RecoverEnemyAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 17313724973630427560
@@ -224,7 +224,7 @@ MonoBehaviour:
         - rid: 6080984987399618624
         - rid: 6080984987399618625
         NodeType:
-          m_SerializableType: Lithomachia.EnemyBehavior.RecoverEnemyAction, Assembly-CSharp,
+          m_SerializableType: Lithomachia.EnemyBehavior.RecoverEnemyAction, Lithomachia.Enemy,
             Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
           m_Value0: 17313724973630427560

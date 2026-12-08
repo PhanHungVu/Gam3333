@@ -1,0 +1,14 @@
+{
+    "name": "Lithomachia.Player",
+    "rootNamespace": "",
+    "references": ["Lithomachia.Core", "Lithomachia.Parts", "Lithomachia.Combat", "Lithomachia.Weapons", "Unity.InputSystem", "Unity.Cinemachine", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

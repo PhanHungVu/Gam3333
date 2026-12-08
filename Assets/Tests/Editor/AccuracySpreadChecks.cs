@@ -94,8 +94,8 @@ public static class AccuracySpreadChecks
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<MechCombat>();
             Check((float)typeof(MechCombat).GetField("maximumSpreadAngle", Private).GetValue(prefab) == 10
                 && (float)typeof(MechCombat).GetField("shotSpreadRadiusFraction", Private).GetValue(prefab) == .25f
-                && (float)typeof(MechCombat).GetField("minigunSpreadRadiusFraction", Private).GetValue(prefab) == .5f,
-                "Saved player prefab keeps the large circle and quarter/half-radius limits: " + path);
+                && AssetDatabase.LoadAssetAtPath<GameObject>(GreyboxArmWeaponSetup.PrefabPath(0)).GetComponent<SpreadProfile>().shotRadiusFraction == .5f,
+                "Saved player prefab keeps the large circle and quarter radius; the Minigun's SpreadProfile keeps half: " + path);
         }
         targeting.EnterFreeAim();
         var wall = GameObject.CreatePrimitive(PrimitiveType.Cube); wall.transform.position = view.transform.position + view.transform.forward * 14;

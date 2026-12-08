@@ -289,18 +289,10 @@ public sealed class CombatFeedback : MonoBehaviour
     {
         var clip = PickRockHit();
         if (clip == null) return;
-        PlayAudio(clip, transform.position, false, Random.Range(.75f, 1.25f));
+        PlayAudio(clip, transform.position, false, AudioVariation.RandomPitch());
     }
 
-    AudioClip PickRockHit()
-    {
-        int count = (BigRockHit1 != null ? 1 : 0) + (BigRockHit2 != null ? 1 : 0) + (BigRockHit3 != null ? 1 : 0);
-        if (count == 0) return null;
-        int pick = Random.Range(0, count);
-        if (BigRockHit1 != null && pick-- == 0) return BigRockHit1;
-        if (BigRockHit2 != null && pick-- == 0) return BigRockHit2;
-        return BigRockHit3;
-    }
+    AudioClip PickRockHit() => AudioVariation.PickAny(BigRockHit1, BigRockHit2, BigRockHit3);
 
     // Spawns the hurt VFX on the mech and plays every particle system in it. Each hit gets its own
     // copy, so overlapping hits never cut each other short, and the copy is destroyed once the

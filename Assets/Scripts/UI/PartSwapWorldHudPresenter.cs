@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 // Observes the existing selected-part/equipment state. Never detects pickups,
 // reads gameplay buttons, changes cursor/camera state or performs a swap.
 [DisallowMultipleComponent,DefaultExecutionOrder(250)]
-public sealed class PartSwapWorldHudPresenter : MonoBehaviour
+public sealed class PartSwapWorldHudPresenter : MonoBehaviour, IPickupPromptView
 {
     [SerializeField] PartSwapWorldView viewPrefab;
     [Header("World presentation")]

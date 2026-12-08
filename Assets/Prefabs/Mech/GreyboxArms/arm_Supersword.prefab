@@ -153,9 +153,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5915067330646151221}
   - component: {fileID: 6383141123767418578}
-  - component: {fileID: 575287840397185740}
   - component: {fileID: 6473840568498235636}
   - component: {fileID: 2365182366577166768}
+  - component: {fileID: 7546842188589745583}
   m_Layer: 0
   m_Name: arm_Supersword
   m_TagString: Untagged
@@ -198,29 +198,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: a65fedffe0f3fd146be5145c579f7542, type: 2}
   isStartingPart: 0
+  keepAuthoredStats: 0
   isEquipped: 0
---- !u!114 &575287840397185740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4897744036631623792}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78bf9c4c4a7341428793b6a5b76e1c2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxArmWeapon
-  weapon: 10
-  pellets: 6
-  pelletSpreadAngle: 6
-  meleeWidth: 4.5
-  meleeHeight: 3
-  lifesteal: 0.1
-  punchSpacing: 0.2
-  pullSpeed: 24
-  pullStoppingDistance: 2
-  pullTimeout: 2
 --- !u!54 &6473840568498235636
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -274,3 +253,19 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &7546842188589745583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897744036631623792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb4c4089cbf562499e17e72ae60c5fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::MeleeHitboxProfile
+  meleeWidth: 4.5
+  meleeHeight: 3
+  strikes: 1
+  strikeSpacing: 0.2

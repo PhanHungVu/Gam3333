@@ -153,9 +153,9 @@ GameObject:
   m_Component:
   - component: {fileID: 241484473679092422}
   - component: {fileID: 6650324794589591792}
-  - component: {fileID: 2490260531900034175}
   - component: {fileID: 813336189539815125}
   - component: {fileID: 6872310126967027302}
+  - component: {fileID: 5250135692043641734}
   m_Layer: 0
   m_Name: shoulder_TeslaCoil
   m_TagString: Untagged
@@ -198,41 +198,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: f517f6223a1994044b16a1b301deeb68, type: 2}
   isStartingPart: 0
-  isEquipped: 0
---- !u!114 &2490260531900034175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4562845482206243911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35b143fb025f459e8b07b4da923ee0b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxShoulderWeapon
-  weapon: 9
   keepAuthoredStats: 0
-  blockDuration: 0.5
-  blockAllDirections: 1
-  frontalHalfAngle: 90
-  ringRangeScale: 1
-  ringThicknessScale: 1
-  ringSweepSeconds: 0.8
-  ringHalfHeight: 1.5
-  mortarGravity: 25
-  mortarMinimumFlight: 0.55
-  tentacleWidth: 1.25
-  tentacleHeight: 3
-  tentacleSeconds: 0.25
-  chainDistance: 4
-  maximumChainTargets: 5
-  lightningSeconds: 0.15
-  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
-  shieldVisual: {fileID: 0}
-  rockVisual: {fileID: 0}
-  tentacleVisual: {fileID: 0}
-  rope: {fileID: 0}
+  isEquipped: 0
 --- !u!54 &813336189539815125
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -286,3 +253,19 @@ MonoBehaviour:
   trailAnchor: {fileID: 0}
   swingStart: 0.12
   swingEnd: 0.8
+--- !u!114 &5250135692043641734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4562845482206243911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f67e52377037841bb6dd5a18adc78c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lithomachia.Weapons::ChainLightningAction
+  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
+  chainDistance: 4
+  maximumChainTargets: 5
+  lightningSeconds: 0.15

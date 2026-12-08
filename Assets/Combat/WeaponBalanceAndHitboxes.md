@@ -55,11 +55,11 @@ The preview defaults **off** on both Heavy and Specialist prefabs. Debug meshes 
 - `PartCatalogue/PartData_Shoulder_LargeCrossbow.asset`.
 - `PartCatalogue/GreyboxArms/PartData_Arm_{Minigun,Spear,Shotgun,Supersword,Scythe,MetalBlades}.asset`.
 - `Prefabs/Mech/GreyboxArms/arm_Shotgun.prefab`: cone configuration only.
-- `Scripts/Part System/PartData.cs`: opt-in piercing configuration.
-- `Scripts/Combat/RangedAttack.cs`, `MechProjectile.cs`: normal-shot piercing.
-- `Scripts/Combat/MechCombat.cs`, `AccuracySpread.cs`, `GreyboxArmWeapon.cs`: shared-center physical Shotgun cone.
-- `Scripts/Combat/MeleeAttack.cs`, `Scripts/Presentation/MeleeBoxPreview.cs`: development query snapshots and reusable Game-view shapes.
-- `Scripts/Combat/Editor/GreyboxArmWeaponSetup.cs`: updated balance table so the asset-authoring command does not restore old numbers.
+- `Scripts/Parts/PartData.cs`: opt-in piercing configuration.
+- `Scripts/Weapons/Core/RangedAttack.cs`, `MechProjectile.cs`: normal-shot piercing.
+- `Scripts/Player/Combat/MechCombat.cs`, `AccuracySpread.cs`, `GreyboxArmWeapon.cs`: shared-center physical Shotgun cone.
+- `Scripts/Player/Combat/MeleeAttack.cs`, `Scripts/Presentation/MeleeBoxPreview.cs`: development query snapshots and reusable Game-view shapes.
+- `Scripts/Weapons/Editor/GreyboxArmWeaponSetup.cs`: updated balance table so the asset-authoring command does not restore old numbers.
 - Tests/docs updated for the new behavior; `WeaponBalanceChecks.cs` covers piercing, cone, DPS and all seven debug hitboxes.
 
 ## Testing in the existing arena

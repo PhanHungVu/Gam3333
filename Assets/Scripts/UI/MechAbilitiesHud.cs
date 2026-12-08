@@ -8,7 +8,7 @@ using UnityEngine;
 // sprite and counts that part's Ability Cooldown stat down.
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(360)]
-public sealed class MechAbilitiesHud : MonoBehaviour
+public sealed class MechAbilitiesHud : EquipmentHud
 {
     // Only these slots own abilities; arms and shoulders are weapons and belong to the weapons HUD.
     static readonly PartCategory[] AbilitySlots = { PartCategory.Head, PartCategory.Torso, PartCategory.Legs };
@@ -20,59 +20,21 @@ public sealed class MechAbilitiesHud : MonoBehaviour
     [SerializeField, Min(0f)] float podSpacing = 20f;
     [Tooltip("Height kept above each pod for its key label chip, so the row fits inside the HUD rect.")]
     [SerializeField, Min(0f)] float podHeaderHeight = 20f;
-    [Header("Player binding")]
-    [Tooltip("Seconds between searches while no player is in the scene yet.")]
-    [SerializeField, Min(0.1f)] float playerSearchInterval = 0.5f;
 
     readonly List<AbilitiesHudPod> pods = new List<AbilitiesHudPod>();
     RectTransform layout;
-    EquipManager equipment;
-    float nextPlayerSearch;
 
     public IReadOnlyList<AbilitiesHudPod> Pods => pods;
-    public EquipManager Equipment => equipment;
 
     void Awake() => layout = (RectTransform)transform;
 
-    void OnEnable()
-    {
-        // Cells are built from live equipment, so nothing is created while editing the prefab.
-        if (!Application.isPlaying) return;
-        BindPlayer(CombatHudBinding.FindEquipment());
-        Rebuild();
-    }
-
-    void OnDisable()
-    {
-        if (!Application.isPlaying) return;
-        Clear();
-        BindPlayer(null);
-    }
-
-    void LateUpdate()
-    {
-        // The scene player may be spawned after the HUD, so keep looking until it is found.
-        if (equipment != null || Time.unscaledTime < nextPlayerSearch) return;
-        nextPlayerSearch = Time.unscaledTime + playerSearchInterval;
-        BindPlayer(CombatHudBinding.FindEquipment());
-    }
-
-    void BindPlayer(EquipManager manager)
-    {
-        if (manager == equipment) return;
-        if (equipment != null) equipment.EquipmentChanged -= Rebuild;
-        equipment = manager;
-        if (equipment != null) equipment.EquipmentChanged += Rebuild;
-        Rebuild();
-    }
-
-    void Rebuild()
+    protected override void Rebuild()
     {
         Clear();
-        if (equipment == null || podPrefab == null) return;
+        if (Equipment == null || podPrefab == null) return;
         foreach (var slot in AbilitySlots)
         {
-            var part = equipment.GetEquipped(slot);
+            var part = Equipment.GetEquipped(slot);
             if (part == null || part.Stats == null) continue;
             var pod = Instantiate(podPrefab, transform, false);
             pod.Bind(part);
@@ -81,7 +43,7 @@ public sealed class MechAbilitiesHud : MonoBehaviour
         Layout();
     }
 
-    void Clear()
+    protected override void Clear()
     {
         foreach (var pod in pods)
         {
@@ -103,7 +65,7 @@ public sealed class MechAbilitiesHud : MonoBehaviour
     // Compatibility entry point for gameplay. Never wire this to a raw key press/request.
     public bool ReportAcceptedActivation(PartCategory slot)
     {
-        var part = equipment != null ? equipment.GetEquipped(slot) : null;
+        var part = Equipment != null ? Equipment.GetEquipped(slot) : null;
         if (part == null || part.Stats == null || (slot != PartCategory.Head && slot != PartCategory.Torso && slot != PartCategory.Legs)) return false;
         return PartAbilityCooldown.For(part).ConfirmActivation(Mathf.Max(0, part.Stats.GetStat(StatType.AbilityCooldown)));
     }

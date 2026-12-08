@@ -124,8 +124,8 @@ Editor authoring tools are under **Tools > Mech > Greybox Shoulder Weapons**. Th
 
 - Data: `PartCatalogue/GreyboxShoulders/PartData_Shoulder_GiantRock.asset`, `PartData_Shoulder_Katyusha.asset`, `PartData_Shoulder_TeslaCoil.asset`.
 - Prefab configuration: `Prefabs/Mech/GreyboxShoulders/shoulder_Katyusha.prefab`, `shoulder_TeslaCoil.prefab`. Existing models/materials remain in use.
-- Runtime: `Scripts/Combat/GreyboxShoulderWeapon.cs`, `Scripts/Combat/MechCombat.cs`, `Scripts/Combat/RangedAttack.cs`, `Scripts/Damage/CombatBlast.cs`, `Scripts/Part System/Part.cs`.
-- Existing test bench/authoring: `Scripts/Combat/GreyboxArmWeaponBench.cs`, `Scripts/Combat/Editor/GreyboxArmWeaponBenchEditor.cs`, `Scripts/Combat/Editor/GreyboxShoulderWeaponSetup.cs`.
+- Runtime: `Scripts/Combat/GreyboxShoulderWeapon.cs`, `Scripts/Player/Combat/MechCombat.cs`, `Scripts/Weapons/Core/RangedAttack.cs`, `Scripts/Combat/Hits/CombatBlast.cs`, `Scripts/Parts/Part.cs`.
+- Existing test bench/authoring: `Scripts/Sandbox/Bench/GreyboxArmWeaponBench.cs`, `Scripts/Sandbox/Bench/Editor/GreyboxArmWeaponBenchEditor.cs`, `Scripts/Weapons/Editor/GreyboxShoulderWeaponSetup.cs`.
 - Checks: `Tests/Editor/ShoulderWeaponChecks.cs`, `Tests/Editor/ShoulderWeaponArenaChecks.cs`.
 - Documentation: this file and `Combat/ControlScheme.md`.
 

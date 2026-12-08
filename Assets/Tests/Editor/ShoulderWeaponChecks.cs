@@ -22,7 +22,7 @@ public static class ShoulderWeaponChecks
     static void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; Debug.Log("SHOULDER PASS: " + message); }
     static bool Near(float a, float b) => Mathf.Abs(a - b) < .015f;
     static void Step(MechProjectile shot, float dt) => typeof(MechProjectile).GetMethod("Step", Private).Invoke(shot, new object[] { dt });
-    static void Tick(GreyboxShoulderWeapon weapon, float dt) => typeof(GreyboxShoulderWeapon).GetMethod("Tick", Private).Invoke(weapon, new object[] { dt });
+    static void Tick(WeaponActionModule weapon, float dt) => typeof(WeaponActionModule).GetMethod("Tick", Private).Invoke(weapon, new object[] { dt });
     [InitializeOnLoadMethod] static void Register() => EditorApplication.playModeStateChanged += state =>
     { if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Pending, false)) Run(); };
     public static void RunBatch()
@@ -53,7 +53,7 @@ public static class ShoulderWeaponChecks
     {
         foreach (var go in targets) if (go != null) Object.DestroyImmediate(go); targets.Clear();
         foreach (var shot in Object.FindObjectsByType<MechProjectile>()) Object.DestroyImmediate(shot.gameObject);
-        foreach (var config in player.GetComponentsInChildren<GreyboxShoulderWeapon>()) typeof(GreyboxShoulderWeapon).GetMethod("Cancel", Private).Invoke(config, null);
+        foreach (var config in player.GetComponentsInChildren<WeaponActionModule>()) config.Cancel();
         TestMech.Advance(player, 30); Physics.SyncTransforms();
     }
     static MechProjectile Fire(Part part, PartCategory slot = PartCategory.ShoulderL)
@@ -120,7 +120,7 @@ public static class ShoulderWeaponChecks
     }
     static void Shield()
     {
-        var part = Equip(2); var config = part.GetComponent<GreyboxShoulderWeapon>(); var health = player.GetComponent<CombatHealth>(); health.SetMaximum(2000,true);
+        var part = Equip(2); var config = part.GetComponent<ShieldAction>(); var health = player.GetComponent<CombatHealth>(); health.SetMaximum(2000,true);
         int events = 0; Action<float> hit = _ => events++; health.Damaged += hit;
         Check(combat.TryAttack(PartCategory.ShoulderL).Started && !WeaponsHudPod.HasAmmo(part.Stats), "Shield activates through Q's existing combat path with N/A ammunition");
         Check(!health.ApplyDamage(100, player.transform.position + Vector3.forward * 10) && !health.ApplyDamage(100, player.transform.position - Vector3.forward * 10)
@@ -130,7 +130,7 @@ public static class ShoulderWeaponChecks
         TestMech.Advance(player,10); config.blockAllDirections = false; combat.TryAttack(PartCategory.ShoulderL);
         Check(!health.ApplyDamage(10,player.transform.position+Vector3.forward*5) && health.ApplyDamage(10,player.transform.position-Vector3.forward*5), "Optional frontal mode blocks only configured incoming directions");
         equipment.Unequip(PartCategory.ShoulderL);
-        Check(health.ApplyDamage(10) && !config.IsActive && config.shieldVisual.localPosition == (Vector3)typeof(GreyboxShoulderWeapon).GetField("shieldRestPosition",Private).GetValue(config), "Dropping an active shield immediately removes protection and restores its stowed model pose");
+        Check(health.ApplyDamage(10) && !config.IsActive && config.shieldVisual.localPosition == (Vector3)typeof(ShieldAction).GetField("shieldRestPosition",Private).GetValue(config), "Dropping an active shield immediately removes protection and restores its stowed model pose");
         health.Damaged -= hit; Object.DestroyImmediate(part.gameObject); Clear();
     }
     static void Fishing()
@@ -158,7 +158,7 @@ public static class ShoulderWeaponChecks
     }
     static void Katyusha()
     {
-        var part=Equip(6);part.GetComponent<GreyboxShoulderWeapon>().salvoFanAngle=0;part.GetComponent<GreyboxShoulderWeapon>().salvoLaunchSpacing=0;
+        var part=Equip(6);part.GetComponent<SalvoPattern>().salvoFanAngle=0;part.GetComponent<SalvoPattern>().salvoLaunchSpacing=0;
         var direct=Dummy(part.muzzle.position+Vector3.forward*12,compound:3);var nearby=Dummy(part.muzzle.position+new Vector3(1.5f,0,12));
         int starts=0;var frames=new HashSet<int>();Action<Part> started=p=>{if(p==part)starts++;};Action<MechProjectile> fired=p=>{if(p.Source==part)frames.Add(Time.frameCount);};
         combat.WeaponAttackStarted+=started;combat.ShotFired+=fired;Fire(part);combat.WeaponAttackStarted-=started;combat.ShotFired-=fired;
@@ -194,12 +194,12 @@ public static class ShoulderWeaponChecks
         float coilDps=coil.MagazineSize*coil.GetStat(StatType.Damage)/coilCycle;
         Check(Near(ring.GetStat(StatType.Damage)/ring.ShotInterval,70)
             &&Near(launcher.MagazineSize*(launcher.GetStat(StatType.Damage)+launcher.GetStat(StatType.SplashDamage))/Mathf.Max(launcher.ShotInterval,launcher.GetStat(StatType.Reload)),80)
-            &&Near(coilDps,14.285714f)&&Near(coilDps*catalogue.weapons[8].GetComponent<GreyboxShoulderWeapon>().maximumChainTargets,71.42857f),
+            &&Near(coilDps,14.285714f)&&Near(coilDps*catalogue.weapons[8].GetComponent<ChainLightningAction>().maximumChainTargets,71.42857f),
             "Authored cadence/reload formulas produce 70 ring DPS, 80 nominal salvo DPS, and 14.29/71.43 Tesla single/group DPS");
     }
     static void Ring()
     {
-        var part=Equip(3);var config=part.GetComponent<GreyboxShoulderWeapon>();Vector3 center=player.transform.position+Vector3.up*.5f;
+        var part=Equip(3);var config=part.GetComponent<RingSweepAction>();Vector3 center=player.transform.position+Vector3.up*.5f;
         var front=Dummy(center+Vector3.forward*27.5f,compound:4);var side=Dummy(center+Vector3.right*27.5f);var safe=Dummy(center+Vector3.forward*10);
         var crossing=Dummy(center+Vector3.back*26.5f,new Vector3(1,3,3));
         Check(combat.TryAttack(PartCategory.ShoulderL).Started && Near(part.CooldownDuration,3),"Rock ring activates as Shoulder Melee with the new three-second cadence");
@@ -210,7 +210,7 @@ public static class ShoulderWeaponChecks
     }
     static void Tentacles()
     {
-        var part=Equip(7);var first=Dummy(player.transform.position+new Vector3(0,.5f,12));var config=part.GetComponent<GreyboxShoulderWeapon>();
+        var part=Equip(7);var first=Dummy(player.transform.position+new Vector3(0,.5f,12));var config=part.GetComponent<TentacleStrikeAction>();
         Check(combat.TryAttack(PartCategory.ShoulderL).Started&&Near(first.CurrentHealth,950)&&Near(part.CooldownDuration,1/1.5f),"Tentacle input selects an enemy and deals 50 through the shared melee box at 1.5 activations/s");
         Tick(config,.3f);first.gameObject.SetActive(false);var behind=Dummy(player.transform.position+new Vector3(0,.5f,-10));TestMech.Advance(player,2);combat.TryAttack(PartCategory.ShoulderL);
         Check(Near(behind.CurrentHealth,950),"Successive tentacle attacks can select enemies behind the player without changing movement or camera control");Clear();
@@ -219,7 +219,7 @@ public static class ShoulderWeaponChecks
     }
     static void Tesla()
     {
-        var part=Equip(8);var config=part.GetComponent<GreyboxShoulderWeapon>();Vector3 center=player.transform.position+Vector3.up*.5f;
+        var part=Equip(8);var config=part.GetComponent<ChainLightningAction>();Vector3 center=player.transform.position+Vector3.up*.5f;
         var chain=new List<CombatHealth>();for(int i=0;i<7;i++)chain.Add(Dummy(center+Vector3.forward*(5+i*3),compound:2));
         var friendly=Dummy(center+new Vector3(.5f,0,5),team:CombatTeam.Player);var far=Dummy(center+new Vector3(15,0,5));
         Check(combat.TryAttack(PartCategory.ShoulderL).Started&&config.LastHitCount==5,"Tesla activates a chain capped at five unique valid targets");
@@ -236,7 +236,7 @@ public static class ShoulderWeaponChecks
     sealed class BlockAll : ICombatDamageBlocker { public bool BlocksDamage(float amount,Vector3? sourcePosition)=>true; }
     static void TeslaEdges()
     {
-        var part=Equip(8);var config=part.GetComponent<GreyboxShoulderWeapon>();Vector3 center=player.transform.position+Vector3.up*.5f;
+        var part=Equip(8);var config=part.GetComponent<ChainLightningAction>();Vector3 center=player.transform.position+Vector3.up*.5f;
         var first=Dummy(center+Vector3.forward*5);var tooFar=Dummy(center+new Vector3(4.2f,0,5));
         combat.TryAttack(PartCategory.ShoulderL);
         Check(Near(config.chainDistance,4)&&config.maximumChainTargets==5&&Near(first.CurrentHealth,996)&&tooFar.CurrentHealth==1000,
@@ -275,13 +275,13 @@ public static class ShoulderWeaponChecks
             "Both shoulders admit overlapping Tentacle and Tesla activations against actual Fodder and Mace prefabs");
         Check(fodder.CurrentHealth<=1946&&mace.CurrentHealth<=1996&&fodder.GetComponent<EnemyAgent>().IsMeleePushed,
             "Real enemy hurtboxes, teams and the existing upright melee shove accept the new attacks");
-        Check(tentacle.GetComponent<GreyboxShoulderWeapon>().IsActive&&coil.GetComponent<GreyboxShoulderWeapon>().IsActive,
+        Check(tentacle.GetComponent<WeaponActionModule>().IsActive&&coil.GetComponent<WeaponActionModule>().IsActive,
             "Concurrent procedural effects remain active independently on their two physical parts");
-        Tick(tentacle.GetComponent<GreyboxShoulderWeapon>(),.3f);Tick(coil.GetComponent<GreyboxShoulderWeapon>(),.3f);Clear();
+        Tick(tentacle.GetComponent<WeaponActionModule>(),.3f);Tick(coil.GetComponent<WeaponActionModule>(),.3f);Clear();
         var shield=Equip(2,PartCategory.ShoulderR);var launcher=Equip(6);var health=player.GetComponent<CombatHealth>();
         combat.TryAttack(PartCategory.ShoulderR);var shot=Fire(launcher);
         Check(shot.IsLive&&!health.ApplyDamage(100,player.transform.position+Vector3.back*5)
-            &&shield.GetComponent<GreyboxShoulderWeapon>().IsActive&&launcher.RemainingAmmo==90,
+            &&shield.GetComponent<WeaponActionModule>().IsActive&&launcher.RemainingAmmo==90,
             "Shield blocks a hit without stopping the other Shoulder from firing a complete Katyusha salvo");Clear();
     }
 }

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 // Always-active controller; only its authored panel is hidden. Escape is routed
 // through the local player so it cannot also unlock/fire gameplay input.
 [DisallowMultipleComponent]
-public sealed class MissionPauseMenu : MonoBehaviour
+public sealed class MissionPauseMenu : MonoBehaviour, IPauseMenu
 {
     [SerializeField] GameObject panel;
     [SerializeField] Button resumeButton;
@@ -30,10 +30,11 @@ public sealed class MissionPauseMenu : MonoBehaviour
     public static bool IsPaused => active != null && active.paused;
     public static bool BlocksGameplay => IsPaused || resumedFrame == Time.frameCount;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { active = null; resumedFrame = -1; }
+    static void ResetStatics() { active = null; resumedFrame = -1; GameplayGate.SetPauseSource(() => BlocksGameplay, () => IsPaused); }
 
     void Awake()
     {
+        GameplayGate.SetPauseSource(() => BlocksGameplay, () => IsPaused);
         // A standalone Canvas can serialize display-driven root transforms.
         // Normalize the prefab when it is used beneath the shared HUD canvas.
         if (transform.parent != null && transform.parent.GetComponentInParent<Canvas>() != null)
@@ -54,7 +55,7 @@ public sealed class MissionPauseMenu : MonoBehaviour
     public void Bind(MechPlayerInput player)
     {
         if (owner != player && paused) Close(false);
-        if (owner != null && owner.PauseMenu == this) owner.BindPauseMenu(null);
+        if (owner != null && ReferenceEquals(owner.PauseMenu, this)) owner.BindPauseMenu(null);
         owner = player;
         if (owner != null) owner.BindPauseMenu(this);
     }
@@ -67,7 +68,7 @@ public sealed class MissionPauseMenu : MonoBehaviour
     {
         if (paused || leaving || active != null || panel == null || owner == null || !owner.isActiveAndEnabled
             || !owner.gameObject.scene.isLoaded || Time.timeScale <= 0
-            || MissionOutcomeController.BlocksGameplay(owner.gameObject.scene)) return false;
+            || GameplayGate.IsSceneLocked(owner.gameObject.scene)) return false;
         var health = owner.GetComponent<CombatHealth>();
         if (health != null && health.IsDead) return false;
         priorTimeScale = Time.timeScale; priorAudioPause = AudioListener.pause;
@@ -112,7 +113,7 @@ public sealed class MissionPauseMenu : MonoBehaviour
         navigationGate = false; navigationSystem = null;
         if (panel != null) panel.SetActive(false);
         bool gameplay = restoreCursor && owner != null && owner.isActiveAndEnabled
-            && !MissionOutcomeController.BlocksGameplay(owner.gameObject.scene);
+            && !GameplayGate.IsSceneLocked(owner.gameObject.scene);
         Cursor.lockState = gameplay ? priorCursorLock : CursorLockMode.None;
         Cursor.visible = gameplay ? priorCursorVisible : true;
         if (EventSystem.current != null)
@@ -146,7 +147,7 @@ public sealed class MissionPauseMenu : MonoBehaviour
     }
     void Update()
     {
-        if (paused && (owner == null || !owner.isActiveAndEnabled || MissionOutcomeController.BlocksGameplay(owner.gameObject.scene)))
+        if (paused && (owner == null || !owner.isActiveAndEnabled || GameplayGate.IsSceneLocked(owner.gameObject.scene)))
             Close(false);
         // A held W/stick/submit from combat must not navigate to or activate an
         // exit button on opening. Mouse input remains available immediately.
@@ -177,7 +178,7 @@ public sealed class MissionPauseMenu : MonoBehaviour
     void OnDisable()
     {
         Close(false);
-        if (owner != null && owner.PauseMenu == this) owner.BindPauseMenu(null);
+        if (owner != null && ReferenceEquals(owner.PauseMenu, this)) owner.BindPauseMenu(null);
         if (ownedEventSystem != null) ownedEventSystem.SetActive(false);
     }
 }

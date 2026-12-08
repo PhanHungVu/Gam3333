@@ -655,7 +655,7 @@ The final suite checks all visible settled controls against Canvas bounds and ex
 
 **`MissionStartHook.StartMission(QuestDefinition selectedQuest, PartData startingTorso)` is public, virtual, and intentionally empty. You must connect mission gameplay here.**
 
-Source: `Assets/Scripts/PreMission/MissionStartHook.cs`.
+Source: `Assets/Scripts/QuestBoard/MissionStartHook.cs`.
 
 **Inspection requirement:** identify how the selected mission and starting torso data are stored, validated and passed to the exposed gameplay function, and document how gameplay code can receive them without assuming a particular scene. Reviewing this data contract is in scope; implementing the receiving gameplay system remains the gameplay developer's responsibility.
 

@@ -74,7 +74,7 @@ foreach (var enemy in level.Enemies)
 
 ## Implementation and checks
 
-- New `Scripts/Level/Mission/LevelManager.cs` and `Scripts/Editor/LevelManagerEditor.cs`.
+- New `Scripts/Mission/Flow/LevelManager.cs` and `Scripts/Editor/LevelManagerEditor.cs`.
 - One startup call in `MissionOutcomeController.Awake`.
 - Read-only `EnemyPartDrop.DropChancePercent` accessor; existing `EnemyAttack.Weapons`, `DamageOf` and `CooldownOf` APIs are reused.
 - `SpawnDirector.InspectCurrentWave()` provides side-effect-free access to the existing wave/cycle values. The older `CurrentWave`/`ResourceLeft` getters can initialize roaming while resolving their state; the new observer deliberately avoids those getters.

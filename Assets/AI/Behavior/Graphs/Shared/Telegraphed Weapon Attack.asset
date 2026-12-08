@@ -73,7 +73,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Request Weapon Attack
     Story: Request weapon attack
-    RuntimeTypeString: Lithomachia.EnemyBehavior.RequestEnemyAttackAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.RequestEnemyAttackAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 13276940371463814431
@@ -83,7 +83,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Wait For Weapon Attack
     Story: Wait for weapon attack
-    RuntimeTypeString: Lithomachia.EnemyBehavior.WaitEnemyAttackAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.WaitEnemyAttackAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 10182017869193603144
@@ -163,7 +163,7 @@ MonoBehaviour:
         - rid: 6080984987399618600
         - rid: 6080984987399618601
         NodeType:
-          m_SerializableType: Lithomachia.EnemyBehavior.WaitEnemyAttackAction, Assembly-CSharp,
+          m_SerializableType: Lithomachia.EnemyBehavior.WaitEnemyAttackAction, Lithomachia.Enemy,
             Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
           m_Value0: 10182017869193603144
@@ -303,7 +303,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 6080984987749056742
-      type: {class: RequestEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: RequestEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 186291247760400995
@@ -313,7 +313,7 @@ MonoBehaviour:
         m_Parent:
           rid: 6080984987749056740
     - rid: 6080984987749056743
-      type: {class: WaitEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WaitEnemyAttackAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 11225752334782022883

@@ -200,7 +200,7 @@ MonoBehaviour:
         m_Variables:
         - rid: 6080984987749057520
     - rid: 6080984987749057511
-      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: RecoverEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 6070240972297259686
@@ -215,7 +215,7 @@ MonoBehaviour:
         m_Variables:
         - rid: 6080984987749057521
     - rid: 6080984987749057513
-      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 9284216724698315530
@@ -267,7 +267,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 6080984987749057518
-      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: DetectEnemyPlayerAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 5310387985511203190
@@ -277,7 +277,7 @@ MonoBehaviour:
         m_Parent:
           rid: 6080984987749057509
     - rid: 6080984987749057519
-      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: ApproachEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 2348025375702396154
@@ -329,7 +329,7 @@ MonoBehaviour:
         - rid: 6080984987749057525
         m_RegisteredObservers: []
     - rid: 6080984987749057524
-      type: {class: WindupEnemySpecialAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WindupEnemySpecialAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 1912060244537878075
@@ -353,7 +353,7 @@ MonoBehaviour:
         - rid: 6080984987749057527
         m_RegisteredObservers: []
     - rid: 6080984987749057526
-      type: {class: ExecuteEnemySpecialAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: ExecuteEnemySpecialAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 7140180333895328299
@@ -377,7 +377,7 @@ MonoBehaviour:
         - rid: 6080984987749057529
         m_RegisteredObservers: []
     - rid: 6080984987749057528
-      type: {class: PullEnemyRockAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: PullEnemyRockAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 11220060680338055679
@@ -465,7 +465,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Telegraph Special Attack
     Story: Telegraph special attack
-    RuntimeTypeString: Lithomachia.EnemyBehavior.WindupEnemySpecialAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.WindupEnemySpecialAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 11118959219889509282
@@ -475,7 +475,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Execute Special Attack
     Story: Execute special attack
-    RuntimeTypeString: Lithomachia.EnemyBehavior.ExecuteEnemySpecialAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.ExecuteEnemySpecialAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 12918496373378345881
@@ -485,7 +485,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Pull Toward Landed Rock
     Story: Pull toward landed rock
-    RuntimeTypeString: Lithomachia.EnemyBehavior.PullEnemyRockAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.PullEnemyRockAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 15728428041417912278
@@ -665,7 +665,7 @@ MonoBehaviour:
         - rid: 6080984987399619268
         - rid: 6080984987399619269
         NodeType:
-          m_SerializableType: Lithomachia.EnemyBehavior.PullEnemyRockAction, Assembly-CSharp,
+          m_SerializableType: Lithomachia.EnemyBehavior.PullEnemyRockAction, Lithomachia.Enemy,
             Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
           m_Value0: 15728428041417912278

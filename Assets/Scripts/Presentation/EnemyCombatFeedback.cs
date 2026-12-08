@@ -87,19 +87,11 @@ public sealed class EnemyCombatFeedback : MonoBehaviour
             voice.rolloffMode = AudioRolloffMode.Linear;
             voice.maxDistance = 40f;
         }
-        voice.pitch = Random.Range(.75f, 1.25f);
+        voice.pitch = AudioVariation.RandomPitch();
         voice.PlayOneShot(clip, hitAudioVolume);
     }
 
-    AudioClip PickRockHit()
-    {
-        int count = (BigRockHit1 != null ? 1 : 0) + (BigRockHit2 != null ? 1 : 0) + (BigRockHit3 != null ? 1 : 0);
-        if (count == 0) return null;
-        int pick = Random.Range(0, count);
-        if (BigRockHit1 != null && pick-- == 0) return BigRockHit1;
-        if (BigRockHit2 != null && pick-- == 0) return BigRockHit2;
-        return BigRockHit3;
-    }
+    AudioClip PickRockHit() => AudioVariation.PickAny(BigRockHit1, BigRockHit2, BigRockHit3);
 
     void OnDied()
     {

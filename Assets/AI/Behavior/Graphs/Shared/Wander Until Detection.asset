@@ -91,7 +91,7 @@ MonoBehaviour:
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
     - rid: 6080984987749057071
-      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Assembly-CSharp}
+      type: {class: WanderEnemyAction, ns: Lithomachia.EnemyBehavior, asm: Lithomachia.Enemy}
       data:
         ID:
           m_Value0: 9284216724698315530
@@ -196,7 +196,7 @@ MonoBehaviour:
     IsPlaceholder: 0
   - Name: Wander Until Player Detected
     Story: Wander until player detected
-    RuntimeTypeString: Lithomachia.EnemyBehavior.WanderEnemyAction, Assembly-CSharp,
+    RuntimeTypeString: Lithomachia.EnemyBehavior.WanderEnemyAction, Lithomachia.Enemy,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 6719981843287554626
@@ -258,7 +258,7 @@ MonoBehaviour:
         - rid: 6080984987399618642
         - rid: 6080984987399618643
         NodeType:
-          m_SerializableType: Lithomachia.EnemyBehavior.WanderEnemyAction, Assembly-CSharp,
+          m_SerializableType: Lithomachia.EnemyBehavior.WanderEnemyAction, Lithomachia.Enemy,
             Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
           m_Value0: 6719981843287554626

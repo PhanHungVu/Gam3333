@@ -122,7 +122,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4853642271789357356}
   - component: {fileID: 2400493137276297290}
-  - component: {fileID: 2456320994015505913}
   - component: {fileID: 3300489767740775351}
   - component: {fileID: 7626616531263281333}
   m_Layer: 0
@@ -167,29 +166,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: dd2d6a4d62ea1cc42b4350d8b996ca5d, type: 2}
   isStartingPart: 0
+  keepAuthoredStats: 0
   isEquipped: 0
---- !u!114 &2456320994015505913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3082707582560175820}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78bf9c4c4a7341428793b6a5b76e1c2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxArmWeapon
-  weapon: 13
-  pellets: 6
-  pelletSpreadAngle: 6
-  meleeWidth: 2
-  meleeHeight: 3
-  lifesteal: 0.1
-  punchSpacing: 0.2
-  pullSpeed: 24
-  pullStoppingDistance: 2
-  pullTimeout: 2
 --- !u!54 &3300489767740775351
 Rigidbody:
   m_ObjectHideFlags: 0

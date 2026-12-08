@@ -36,7 +36,7 @@ The scene remains free to move, boost, aim and attack while the panel is visible
 
 ## Files and verification
 
-Runtime: `Scripts/UI/PartSwapDisplay.cs`, `PartSwapWorldView.cs`, `PartSwapWorldHudPresenter.cs`; input routing/labels in `Scripts/Input/MechPlayerInput.cs`; optional debug shortcuts in `Scripts/Movement/MechLocomotionDebug.cs`; updated weapon-HUD instruction in `Scripts/UI/MechWeaponHud.cs`. `PickupDetector` retains the same detection/selection logic. `EquipManager` only receives an updated comment. Setup: `Scripts/Editor/PartSwapWorldUiSetup.cs`.
+Runtime: `Scripts/UI/PartSwapDisplay.cs`, `PartSwapWorldView.cs`, `PartSwapWorldHudPresenter.cs`; input routing/labels in `Scripts/Player/Input/MechPlayerInput.cs`; optional debug shortcuts in `Scripts/Player/Movement/MechLocomotionDebug.cs`; updated weapon-HUD instruction in `Scripts/UI/MechWeaponHud.cs`. `PickupDetector` retains the same detection/selection logic. `EquipManager` only receives an updated comment. Setup: `Scripts/Editor/PartSwapWorldUiSetup.cs`.
 
 `PartSwapSummaryChecks.RunBatch` verifies exact numeric differences, consistent rate units, missing/non-finite values, locale-independent decimals and the four-line cap. `PartSwapWorldUiChecks.RunBatch` uses real prefab/input actions for number-key swaps, binding refresh, numeric pixel rendering and cleanup. `RunSceneBatch` uses JhMapScene's existing camera and actual arm pickup trigger. `MechFoundationChecks.RunBatch` covers the existing gameplay/equipment/input lifecycle. Run these fixture-building checks only in a disposable temporary project.
 

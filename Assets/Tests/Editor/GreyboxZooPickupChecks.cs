@@ -73,10 +73,10 @@ public static class GreyboxZooPickupChecks
         if(keyboard==null)keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.onBeforeUpdate+=FeedInput;
         var display=GameObject.Find("parts").transform.Find(GreyboxZooWeaponSetup.DisplayName);
         Check(display!=null,"Zoo has a ground-pickup display beside the original parts area");
-        var pickups=display.GetComponentsInChildren<Part>().OrderBy(p=>(int)p.GetComponent<GreyboxArmWeapon>().weapon).ToArray();
+        var pickups=display.GetComponentsInChildren<Part>().OrderBy(p=>p.name).ToArray();
         Check(pickups.Length==9 && pickups.Select(p=>p.data).Distinct().Count()==9,"Nine physically separate Parts each retain their own weapon definition");
         Check(Object.FindObjectsByType<GreyboxArmWeaponBench>().Length==0,"Zoo pickups require no combined bench or selection-spawner object");
-        var originals=GameObject.Find("parts").GetComponentsInChildren<Part>().Where(p=>p.GetComponent<GreyboxArmWeapon>()==null).ToArray();
+        var originals=GameObject.Find("parts").GetComponentsInChildren<Part>().Where(p=>!p.transform.IsChildOf(display)).ToArray();
         Check(originals.Length>=10,"Existing Zoo weapon and body-part pickups remain available");
         Check(GameObject.Find("parts").GetComponentsInChildren<TMPro.TMP_Text>(true).Any(t=>t.text.Contains("1 / 2")),"Zoo's pickup instruction shows the actual 1/2 controls");
         var input=Object.FindAnyObjectByType<MechPlayerInput>();input.enabled=false;var equipment=input.GetComponent<EquipManager>();
@@ -84,7 +84,7 @@ public static class GreyboxZooPickupChecks
         yield return Frames(40);
         foreach(var part in pickups)
         {
-            Check(!part.isEquipped&&!part.HasRolledStats&&part.GetComponent<GreyboxArmWeapon>().keepAuthoredStats,"Loose "+part.data.partName+" keeps its exact prototype stats");
+            Check(!part.isEquipped&&!part.HasRolledStats&&part.keepAuthoredStats,"Loose "+part.data.partName+" keeps its exact prototype stats");
             var collider=part.GetComponentInChildren<Collider>();var body=part.GetComponent<Rigidbody>();
             Check(collider!=null&&collider.enabled&&!body.isKinematic&&collider.gameObject.layer==LayerMask.NameToLayer(Part.LoosePhysicsLayerName),part.data.partName+" has normal independent pickup physics");
             Check(collider.bounds.min.y>-.1f&&collider.bounds.min.y<.2f,part.data.partName+" settles on the Zoo floor");

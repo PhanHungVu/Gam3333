@@ -156,8 +156,8 @@ public static class WeaponBalanceChecks
     static void Shotgun(PartData headData)
     {
         var part = Equip(GreyboxArmWeaponSetup.PrefabPath(4), PartCategory.ArmL); Vector3 muzzle = part.muzzle.position;
-        var config = part.GetComponent<GreyboxArmWeapon>();
-        Check(config.ProjectileCount == 6 && config.pelletSpreadAngle == 8, "Existing Shotgun has six pellets and a separately configurable eight-degree half-angle");
+        var config = part.GetComponent<ShotgunPattern>();
+        Check(config.PelletCount == 6 && config.pelletSpreadAngle == 8, "Existing Shotgun has six pellets and a separately configurable eight-degree half-angle");
         var random = UnityEngine.Random.state;
         foreach (float distance in new[] { 4f, 20f })
         {
@@ -207,7 +207,7 @@ public static class WeaponBalanceChecks
             var planned = combat.Melee.PreviewHitboxes(part, player.transform.rotation); var enemy = Dummy(planned.Center);
             var snapshots = new List<MeleeAttack.HitboxSnapshot>(); Action<MeleeAttack.HitboxSnapshot> record = s => snapshots.Add(s); combat.Melee.HitboxesResolved += record;
             TestMech.Advance(player, 20); combat.TryAttack(PartCategory.ArmL);
-            if (part.GetComponent<GreyboxArmWeapon>()?.weapon == GreyboxArmWeapon.Weapon.PunchyArm) { combat.Melee.Tick(.2f); combat.Melee.Tick(.2f); }
+            if (part.TryGetComponent<MeleeHitboxProfile>(out var combo) && combo.Strikes > 1) { combat.Melee.Tick(.2f); combat.Melee.Tick(.2f); }
             combat.Melee.HitboxesResolved -= record; Call(preview, "LateUpdate"); var actual = snapshots.Last();
             Check(snapshots.Count == (i == 6 ? 3 : 1) && Vector3.Distance(actual.Center, planned.Center) < .001f && actual.Size == planned.Size
                 && Quaternion.Angle(actual.Rotation, planned.Rotation) < .01f && Near(actual.SplashRadius, planned.SplashRadius), part.data.partName + " captures the exact real box/rotation/secondary sphere for every hit event");

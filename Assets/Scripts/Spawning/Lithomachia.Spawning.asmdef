@@ -1,0 +1,14 @@
+{
+    "name": "Lithomachia.Spawning",
+    "rootNamespace": "",
+    "references": ["Lithomachia.Core", "Lithomachia.Parts", "Lithomachia.Combat", "Lithomachia.Navigation"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

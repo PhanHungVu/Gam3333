@@ -25,11 +25,11 @@ The death handler resolves configured loot first, once per life, regardless of d
 
 ## Files and verification
 
-- `Scripts/Combat/MechCombat.cs`: shared push and killing-launch tuning.
-- `Scripts/Damage/CombatBlast.cs`: accepted melee-contact dispatch and scoped death preparation.
-- `Scripts/AI/Behaviour/EnemyAgent.cs`: bounded, collision-aware upright push using the existing motor.
-- `Scripts/Presentation/CombatDeathRagdoll.cs` / `CombatRagdoll.cs`: pose-locked whole-model killing launch; ordinary death behavior remains available.
-- `Scripts/AI/Drops/Enemypartdrop.cs`: independent loot before launch, once per life.
+- `Scripts/Player/Combat/MechCombat.cs`: shared push and killing-launch tuning.
+- `Scripts/Combat/Hits/CombatBlast.cs`: accepted melee-contact dispatch and scoped death preparation.
+- `Scripts/Enemy/Behaviour/EnemyAgent.cs`: bounded, collision-aware upright push using the existing motor.
+- `Scripts/Combat/Death/CombatDeathRagdoll.cs` / `CombatRagdoll.cs`: pose-locked whole-model killing launch; ordinary death behavior remains available.
+- `Scripts/Enemy/Drops/Enemypartdrop.cs`: independent loot before launch, once per life.
 - `Tests/Editor/MeleePushChecks.cs`: isolated Unity tests using real player, sword/mace and enemy prefabs.
 
 Validation in isolated Unity 6000.5.8f1: **35 focused push checks and 997 core gameplay checks passed**, exit 0. These cover actual sword/mace attacks, initial strength, real displacement without rotation, targeting/hitbox preservation, recovery, rotated strikes, bounded repeats, pooling, scenery blocking, team rejection, the Inspector toggle, killing velocity/pose, independent loot, ordinary later deaths, multiple enemy models and the actual behavior graph.

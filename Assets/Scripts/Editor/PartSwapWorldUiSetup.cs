@@ -3,6 +3,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using static EditorAuthoring;
 
 // Explicit UI-only setup; no scenes, input assets, part assets or gameplay tuning are rewritten.
 public static class PartSwapWorldUiSetup
@@ -143,7 +144,6 @@ public static class PartSwapWorldUiSetup
         }
         finally { UnityEngine.Object.DestroyImmediate(root); }
     }
-    static void Set(SerializedObject fields,string name,UnityEngine.Object value)=>fields.FindProperty(name).objectReferenceValue=value;
     static RectTransform Panel(string name,Transform parent,float width,float height,Color color)
     {
         var node=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)); node.layer=5; node.transform.SetParent(parent,false);

@@ -133,8 +133,8 @@ For planning, distinguish tuning an existing action from adding a new decision: 
 
 ## Source map
 
-- [Movement controller](../Scripts/Movement/MechMovementController.cs), [energy](../Scripts/Movement/MechEnergyController.cs), [modules](../Scripts/Movement/LocomotionModule.cs).
-- [Player input](../Scripts/Input/MechPlayerInput.cs), [input actions](../InputSystem_Actions.inputactions), [shared player prefab](../Prefabs/Mech/Base/FullPlayer_mech_base.prefab).
-- [Camera](../Scripts/Camera/CameraControlThirdPerson.cs), [targeting](../Scripts/Targeting/MechTargetLockController.cs), [boost presentation](../Scripts/Presentation/MechBoostPresentation.cs).
-- [Combat](../Scripts/Combat/MechCombat.cs), [melee](../Scripts/Combat/MeleeAttack.cs), [ranged](../Scripts/Combat/RangedAttack.cs), [physical part state](../Scripts/Part%20System/Part.cs), [part stats](../Scripts/Part%20System/PartData.cs).
-- [Weapon presentation](../Scripts/Presentation/MechWeaponAnimator.cs), [splash feedback](../Scripts/Presentation/CombatFeedback.cs), [health](../Scripts/Damage/CombatHealth.cs), [authored part values](../PartCatalogue).
+- [Movement controller](../Scripts/Player/Movement/MechMovementController.cs), [energy](../Scripts/Player/Movement/MechEnergyController.cs), [modules](../Scripts/Player/Movement/LocomotionModule.cs).
+- [Player input](../Scripts/Player/Input/MechPlayerInput.cs), [input actions](../InputSystem_Actions.inputactions), [shared player prefab](../Prefabs/Mech/Base/FullPlayer_mech_base.prefab).
+- [Camera](../Scripts/Player/Camera/CameraControlThirdPerson.cs), [targeting](../Scripts/Player/Targeting/MechTargetLockController.cs), [boost presentation](../Scripts/Presentation/MechBoostPresentation.cs).
+- [Combat](../Scripts/Player/Combat/MechCombat.cs), [melee](../Scripts/Player/Combat/MeleeAttack.cs), [ranged](../Scripts/Weapons/Core/RangedAttack.cs), [physical part state](../Scripts/Part%20System/Part.cs), [part stats](../Scripts/Part%20System/PartData.cs).
+- [Weapon presentation](../Scripts/Weapons/Presentation/MechWeaponAnimator.cs), [splash feedback](../Scripts/Presentation/CombatFeedback.cs), [health](../Scripts/Combat/Health/CombatHealth.cs), [authored part values](../PartCatalogue).

@@ -1,0 +1,14 @@
+{
+    "name": "Lithomachia.Sandbox",
+    "rootNamespace": "",
+    "references": ["Lithomachia.Core", "Lithomachia.Parts", "Lithomachia.Combat", "Lithomachia.Weapons", "Lithomachia.Navigation", "Lithomachia.Spawning", "Lithomachia.Player", "Lithomachia.Enemy", "Lithomachia.Mission", "Lithomachia.Presentation", "Lithomachia.QuestBoard", "Lithomachia.UI", "Unity.InputSystem", "Unity.Cinemachine", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.Behavior", "Unity.Behavior.GraphFramework", "Unity.Behavior.SerializableGUID", "Unity.Collections", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

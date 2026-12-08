@@ -153,7 +153,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3064542826031585379}
   - component: {fileID: 4391119852232772404}
-  - component: {fileID: 2242184941038666323}
   - component: {fileID: 4375633553689291392}
   - component: {fileID: 4879884125815047039}
   m_Layer: 0
@@ -198,41 +197,8 @@ MonoBehaviour:
   authoredScale: {x: 2, y: 2, z: 2}
   data: {fileID: 11400000, guid: 50cedc4e4c2fa064987ee38579594d35, type: 2}
   isStartingPart: 0
-  isEquipped: 0
---- !u!114 &2242184941038666323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3726724085444989613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35b143fb025f459e8b07b4da923ee0b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GreyboxShoulderWeapon
-  weapon: 5
   keepAuthoredStats: 0
-  blockDuration: 0.5
-  blockAllDirections: 1
-  frontalHalfAngle: 90
-  ringRangeScale: 1
-  ringThicknessScale: 1
-  ringSweepSeconds: 0.8
-  ringHalfHeight: 1.5
-  mortarGravity: 25
-  mortarMinimumFlight: 0.55
-  tentacleWidth: 1.25
-  tentacleHeight: 3
-  tentacleSeconds: 0.25
-  chainDistance: 8
-  maximumChainTargets: 6
-  lightningSeconds: 0.15
-  debugMaterial: {fileID: 2100000, guid: fc5a0c43e9ca4e3983d08f532cc784ef, type: 2}
-  shieldVisual: {fileID: 0}
-  rockVisual: {fileID: 0}
-  tentacleVisual: {fileID: 0}
-  rope: {fileID: 0}
+  isEquipped: 0
 --- !u!54 &4375633553689291392
 Rigidbody:
   m_ObjectHideFlags: 0

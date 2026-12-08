@@ -71,8 +71,8 @@ Dust should be pooled and emitted once per accepted grounded dash. Capture the p
 
 ## Files expected to change after approval
 
-Phase 1: `Scripts/Movement/MechMovementController.cs`, both `Prefabs/Mech/Base/FullPlayer_mech_golem.prefab` / `FullPlayer_mech_heavy.prefab`, focused movement tests, and existing tests with intentionally obsolete speed expectations (`MechLocomotionChecks` and `MechFoundationChecks`). Existing locomotion modules, input bindings, weapons, enemies and HUD need no changes.
+Phase 1: `Scripts/Player/Movement/MechMovementController.cs`, both `Prefabs/Mech/Base/FullPlayer_mech_golem.prefab` / `FullPlayer_mech_heavy.prefab`, focused movement tests, and existing tests with intentionally obsolete speed expectations (`MechLocomotionChecks` and `MechFoundationChecks`). Existing locomotion modules, input bindings, weapons, enemies and HUD need no changes.
 
-Phase 2: `Scripts/Camera/CameraControlThirdPerson.cs`, `Prefabs/Main Camera.prefab`, and the smallest presentation hook needed to reuse `CombatFeedback` impulses. Phase 3: a separate dust prefab and bounded dash-presentation adapter, reusing existing event/pool patterns. Later file choices should be confirmed against the completed earlier phase rather than editing everything at once.
+Phase 2: `Scripts/Player/Camera/CameraControlThirdPerson.cs`, `Prefabs/Main Camera.prefab`, and the smallest presentation hook needed to reuse `CombatFeedback` impulses. Phase 3: a separate dust prefab and bounded dash-presentation adapter, reusing existing event/pool patterns. Later file choices should be confirmed against the completed earlier phase rather than editing everything at once.
 
 Audit artifacts are in `.quest-review/Results/QuickDashAudit`: six baseline measurements, the successful Unity log and the private audit script. Implementation and subsequent validation are recorded in [QuickDashPolish.md](QuickDashPolish.md).
